@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Reservasi Wisata Banda Neira</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: white;
+        }
+
+        form {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        fieldset {
+            border: 2px solid #4facfe;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            padding: 15px;
+        }
+
+        legend {
+            font-weight: bold;
+            color: #4facfe;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: auto;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #4facfe;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #00c6ff;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Form Reservasi Wisata Banda Neira</h2>
+
+    <form>
+
+        <input type="hidden" name="id_partner" value="BANDA123">
+
+        <fieldset>
+            <legend>Identitas Pemesan</legend>
+
+            <label>Nama Pemesan:</label>
+            <input type="text" name="nama" placeholder="Masukkan nama lengkap" required>
+
+            <label>PIN (6 digit):</label>
+            <input type="password" name="pin" pattern="[0-9]{6}" maxlength="6" required>
+        </fieldset>
+
+        <fieldset>
+            <legend>Lokasi Penjemputan</legend>
+
+            <label>Pilih Lokasi:</label>
+            <select name="lokasi" required>
+                <option value="">-- Pilih Lokasi --</option>
+                <option>Ambon - Bandara Pattimura</option>
+                <option>Ambon - Pelabuhan Yos Sudarso</option>
+                <option>Banda Neira - Pelabuhan Utama</option>
+            </select>
+        </fieldset>
+
+        <fieldset>
+            <legend>Detail Keberangkatan</legend>
+
+            <label>Pencarian Paket:</label>
+            <input type="search" name="paket" value="Paket Wisata Banda Neira">
+
+            <label>Tanggal Keberangkatan:</label>
+            <input type="date" name="tanggal">
+
+            <label>Jam Kumpul:</label>
+            <input type="time" name="jam">
+
+            <label>Jumlah Peserta (1-20):</label>
+            <input type="number" name="peserta" min="1" max="20">
+        </fieldset>
+
+        <fieldset>
+            <legend>Preferensi Personal</legend>
+
+            <label>Link Media Sosial:</label>
+            <input type="url" name="sosial" placeholder="https://instagram.com/username">
+
+            <label>Warna Kaos Grup:</label>
+            <input type="color" name="warna">
+        </fieldset>
+
+        <fieldset>
+            <legend>Opsi Tambahan</legend>
+
+            <label>Metode Pembayaran:</label><br>
+            <input type="radio" name="pembayaran" value="full"> Full Payment<br>
+            <input type="radio" name="pembayaran" value="dp"> DP 50%<br><br>
+
+            <label>Fasilitas Ekstra:</label><br>
+            <input type="checkbox" name="fasilitas"> Asuransi Perjalanan<br>
+            <input type="checkbox" name="fasilitas"> Paket Snorkeling<br>
+            <input type="checkbox" name="fasilitas"> Penginapan Tepi Pantai<br>
+            <input type="checkbox" name="fasilitas"> Sewa Kamera<br><br>
+
+            <label>Upload KTP/Paspor:</label>
+            <input type="file" name="dokumen">
+        </fieldset>
+
+        <button type="submit">Kirim Reservasi</button>
+
+    </form>
+
+</body>
+</html>
